@@ -1,0 +1,29 @@
+package pet_hotel;
+
+/**
+ *
+ * @author regis
+ */
+public class Conejo extends Mascota
+{
+    private String dieta;
+
+    public Conejo() {}
+
+    public Conejo(String codigo, String nombre, double peso,
+                  int edad, int dias, boolean reqVig, String dieta) {
+        super(codigo, nombre, peso, edad, dias, reqVig);
+        this.dieta = dieta;
+    }
+
+    @Override
+    public double calcularTarifa(int dias) {
+        return dias * VALOR_DIA_ALOJAMIENTO * 0.93;
+    }
+
+    @Override
+    public String mostrarDatos() {
+        return "Conejo: " + codigo + " - " + nombre + " (" + dias + " días, dieta: " + dieta + ")";
+    }
+}
+

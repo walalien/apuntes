@@ -1,0 +1,12 @@
+package pet_hotel;
+
+/**
+ *
+ * @author PCXX
+ */
+public interface Tarificable 
+{
+    double VALOR_DIA_ALOJAMIENTO = 25000;
+    double calcularTarifa(int dias);
+}
+

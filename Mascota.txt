@@ -1,0 +1,25 @@
+package pet_hotel;
+
+/**
+ *
+ * @author PCXX
+ */
+public abstract class Mascota implements Tarificable 
+{
+    protected String codigo,nombre;
+    protected double peso;
+    protected int edad, dias;
+    protected boolean requiereVigilancia;
+    
+    public Mascota(){}
+
+    public Mascota(String codigo, String nombre, double peso, int edad, int dias, boolean requiereVigilancia) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+        this.peso = peso;
+        this.edad = edad;
+        this.dias = dias;
+        this.requiereVigilancia = requiereVigilancia;
+    }    
+    public abstract String mostrarDatos();    
+}

@@ -1,0 +1,28 @@
+package pet_hotel;
+import java.util.*;
+
+public class RegHotel {
+    private List<Mascota> mascotas = new ArrayList<>();
+
+    public boolean agregar(Mascota m) {
+        if (m == null) return false;
+        for (Mascota x : mascotas)
+            if (x.codigo.equalsIgnoreCase(m.codigo)) return false;
+        mascotas.add(m);
+        return true;
+    }
+
+    public void listar() {
+        for (Mascota x : mascotas)
+            System.out.println(x.mostrarDatos());
+        System.out.println("Total: " + mascotas.size());
+    }
+
+    public double totalAPagar() {
+        double suma = 0;
+        for (Mascota x : mascotas)
+            suma += x.calcularTarifa(x.dias);
+        return suma;
+    }
+}
+

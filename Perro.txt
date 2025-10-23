@@ -1,0 +1,69 @@
+package pet_hotel;
+
+/**
+ *
+ * @author PCXX
+ */
+public class Perro extends Mascota
+{
+    private int salidasDiarias;
+    
+    
+
+    public Perro(int salidasDiarias) {
+        this.salidasDiarias = salidasDiarias;
+    }
+
+    public Perro(int salidasDiarias, String codigo, String nombre, double peso, int edad, int dias, boolean requiereVigilancia) {
+        super(codigo, nombre, peso, edad, dias, requiereVigilancia);
+        this.salidasDiarias = salidasDiarias;
+    }
+
+    public int getSalidasDiarias() {
+        return salidasDiarias;
+    }
+
+    public void setSalidasDiarias(int salidasDiarias) {
+        this.salidasDiarias = salidasDiarias;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    @Override
+    public String mostrarDatos() {
+        return "Perro: " + codigo + " - " + nombre + " (" + dias + " días, salidas: " + salidasDiarias + ")"; 
+    }
+
+    @Override
+    public double calcularTarifa(int dias) {
+        double base=dias*VALOR_DIA_ALOJAMIENTO;
+        if (salidasDiarias>3)
+        {
+            base=base*1.07;
+        }
+        return base;
+                    
+           
+            
+        
+        //return (salidasDiarias>3)? base*1.07 : base;
+        
+    }
+    
+    
+}
+

@@ -1,0 +1,32 @@
+package pet_hotel;
+
+/**
+ *
+ * @author PCXX
+ */
+public class Pet_Hotel 
+{
+
+    
+    public static void main(String[] args) 
+    {
+        RegHotel rg;
+        Perro p1,p2;
+        Gato g1;
+        Conejo c1;
+        
+        rg=new RegHotel();
+        p1=new Perro(3,"p100","Scooby",25,3,7,false);
+        g1=new Gato("g001","Michu",4,4,3,false,"Siamés");
+        c1=new Conejo("c001","Lolo",1,1,4,false,"Pasto");
+        rg.agregar(p1);
+        rg.agregar(c1);
+        rg.agregar(g1);
+        rg.listar();
+        
+        System.out.println("TOTAL $ " + rg.totalAPagar());
+        
+    }
+    
+}
+

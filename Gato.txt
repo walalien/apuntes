@@ -1,0 +1,28 @@
+package pet_hotel;
+
+/**
+ *
+ * @author regis
+ */
+public class Gato extends Mascota
+{
+    private String pedigree;
+
+    public Gato() {}
+
+    public Gato(String codigo, String nombre, double peso,
+                int edad, int dias, boolean reqVig, String pedigree) {
+        super(codigo, nombre, peso, edad, dias, reqVig);
+        this.pedigree = pedigree;
+    }
+
+    @Override
+    public double calcularTarifa(int dias) {
+        return dias * VALOR_DIA_ALOJAMIENTO * 1.05;
+    }
+
+    @Override
+    public String mostrarDatos() {
+        return "Gato: " + codigo + " - " + nombre + " (" + dias + " días, pedigree: " + pedigree + ")";
+    }
+}
